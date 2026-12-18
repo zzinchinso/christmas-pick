@@ -27,14 +27,8 @@
   margin-top: 2px;
   font-family: var(--display);
   font-size: 1rem;
-  color: var(--lamp);
-  border: 1px solid var(--lamp-deep);
-  background: rgba(240, 172, 83, .06);
-}
-.pick:first-child .pick__no {
   background: var(--bulb);
   color: var(--bulb-ink);
-  border-color: transparent;
   box-shadow: var(--bulb-glow);
 }
 

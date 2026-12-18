@@ -37,3 +37,21 @@
 
 /* '누구였나요?' 아래 짧은 선은 쓰지 않습니다 */
 .invite__lead::after { content: none; }
+
+/* 보낸 뒤 — 인스타그램 팔로우 */
+.follow {
+  margin-top: 40px;
+  padding-top: 30px;
+  border-top: 1px solid var(--hair);
+}
+.follow__lead {
+  font-size: 0.9375rem;
+  line-height: 1.88;
+  color: var(--ivory-2);
+  text-wrap: balance;
+}
+.follow__btn { text-decoration: none; }
+.follow__btn .send__label { font-size: 1rem; }
+
+/* '누구였나요?'와 안내 문단 사이 선 — 글자에서 선까지 위아래 간격을 같게 */
+.note { margin-top: 42px; padding-top: 44px; }

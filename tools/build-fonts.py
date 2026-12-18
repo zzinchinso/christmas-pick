@@ -35,11 +35,13 @@ for r in kr.split(','):
     covered.update(range(int(a, 16), int(b or a, 16) + 1))
 need |= set(range(0xAC00, 0xD7A4)) - covered
 
+html = open('index.html', encoding='utf-8').read()
 col = TTCollection(TTC)
 for weight, style in FACES.items():
     font = next(f for f in col.fonts if f['name'].getDebugName(2) == style)
     cps = sorted(c for c in need if c in font.getBestCmap())
     opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['*']; opts.name_IDs = ['*']
+    opts.drop_tables += ['hdmx', 'meta']   # 원래 쓰던 파일과 같은 구성으로
     s = subset.Subsetter(opts); s.populate(unicodes=cps); s.subset(font)
     font.flavor = 'woff2'; buf = io.BytesIO(); font.save(buf); data = buf.getvalue()
     name = 'nanum-myeongjo-pick-%s-%s.woff2' % (weight, hashlib.sha1(data).hexdigest()[:8])
@@ -58,6 +60,10 @@ for weight, style in FACES.items():
         r'url\("\.\./font/nanum-myeongjo-pick-%s[^"]*\.woff2"\)(.*?unicode-range: )[^;]+;' % weight,
         lambda m: 'url("../font/%s")%s%s;' % (name, m.group(1), ur), css, flags=re.S)
     assert n == 1, weight
+    # 첫 화면부터 쓰는 글꼴이라 HTML 이 읽히자마자 받기 시작합니다
+    html, n = re.subn(r'assets/font/nanum-myeongjo-pick-%s[^"]*\.woff2' % weight, 'assets/font/' + name, html)
+    assert n == 1, 'preload ' + weight
     print(weight, name, len(cps), 'glyphs')
 
 open('assets/css/style.css', 'w', encoding='utf-8').write(css)
+open('index.html', 'w', encoding='utf-8').write(html)

@@ -20,7 +20,7 @@ var BOOK_TITLE  = '크리스마스 파티 호감 투표';
 var ANSWERS     = '응답';
 var MATCHES     = '매칭';
 
-var COLUMNS = ['타임스탬프', '성함', '성별', '핸드폰 번호', '1순위', '2순위', '3순위', '운영진에게 한마디'];
+var COLUMNS = ['타임스탬프', '성함', '성별', '핸드폰 번호', '1순위', '2순위', '3순위', '파티 후기'];
 var MATCH_COLUMNS = ['', '성함', '성별', '핸드폰 번호', '상대를 적은 순위', '', '성함', '성별', '핸드폰 번호', '상대를 적은 순위'];
 
 /* ── 처음 한 번 ───────────────────────────────────────────── */
@@ -52,7 +52,9 @@ function doPost(e) {
       trim_(d.pick3, 40),
       trim_(d.memo, 1000)
     ];
-    if (!row[1] || !row[3] || !row[4]) return json_({ ok: false, error: 'name, phone, pick1 are required' });
+    if (!row[1] || !row[3] || !row[4] || !row[5] || !row[6] || !row[7]) {
+      return json_({ ok: false, error: 'name, phone, three picks and review are required' });
+    }
 
     // 시트가 수식으로 읽지 않도록 = + - @ 로 시작하는 값 앞에 ' 를 붙입니다
     row = row.map(function (v, i) { return i > 0 && /^[=+\-@]/.test(v) ? "'" + v : v; });
@@ -164,8 +166,8 @@ function json_(obj) {
 /* 편집기에서 눌러 동작을 확인할 때 씁니다. 확인 후 '응답' 시트에서 두 줄을 지워주세요. */
 function 테스트로_두줄_넣어보기() {
   [
-    { name: '테스트남', gender: '남자', phone: '010-0000-0001', pick1: '테스트여', pick2: '가', pick3: '나' },
-    { name: '테스트여', gender: '여자', phone: '010-0000-0002', pick1: '다', pick2: '테스트 남', pick3: '라' }
+    { name: '테스트남', gender: '남자', phone: '010-0000-0001', pick1: '테스트여', pick2: '가', pick3: '나', memo: '테스트 후기' },
+    { name: '테스트여', gender: '여자', phone: '010-0000-0002', pick1: '다', pick2: '테스트 남', pick3: '라', memo: '테스트 후기' }
   ].forEach(function (d) {
     Logger.log(doPost({ postData: { contents: JSON.stringify(d) } }).getContent());
   });

@@ -68,7 +68,8 @@
     ['phone',  function (v) { return /^01\d-\d{3,4}-\d{4}$/.test(v) ? '' : '핸드폰 번호를 정확히 적어주세요. 예) 010-1234-5678'; }],
     ['pick1',  function (v) { return v ? '' : '첫 번째 사람의 이름을 적어주세요.'; }],
     ['pick2',  function (v) { return v ? '' : '두 번째 사람의 이름을 적어주세요.'; }],
-    ['pick3',  function (v) { return v ? '' : '세 번째 사람의 이름을 적어주세요.'; }]
+    ['pick3',  function (v) { return v ? '' : '세 번째 사람의 이름을 적어주세요.'; }],
+    ['memo',   function (v) { return v.length >= 5 ? '' : '파티 후기를 다섯 글자 이상 적어주세요.'; }]
   ];
 
   function check() {

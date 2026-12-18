@@ -162,10 +162,11 @@
         </ol>
 
         <div class="field">
-          <label class="label" for="memo">운영진에게 한마디 <span class="opt-mark">선택</span></label>
-          <p class="hint">파티 후기나 다음 파티에 바라는 점을 편하게 남겨주세요.</p>
+          <label class="label" for="memo">파티 후기 <span class="req-mark">*</span></label>
+          <p class="hint">오늘 파티 어땠는지, 다음 파티에 바라는 점을 편하게 남겨주세요.</p>
           <textarea class="input input--area" id="memo" name="memo" rows="4"
-                    placeholder="오늘 히든 미션 정말 재밌었어요" maxlength="1000"></textarea>
+                    placeholder="오늘 히든 미션 정말 재밌었어요" maxlength="1000" required></textarea>
+          <p class="err" data-err-for="memo"></p>
         </div>
       </div>
 

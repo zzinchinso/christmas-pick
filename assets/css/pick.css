@@ -1,0 +1,42 @@
+/* 마음에 남은 사람 — style.css 위에 얹는 몇 줄 */
+
+.invite { padding-bottom: 0; }
+
+.picks__hint { margin-top: 16px; }
+
+.picks {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pick {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+/* 순위 표시 — 가로등 빛을 받은 작은 판 */
+.pick__no {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 2px;
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--lamp);
+  border: 1px solid var(--lamp-deep);
+  background: rgba(240, 172, 83, .06);
+}
+.pick:first-child .pick__no {
+  background: var(--bulb);
+  color: var(--bulb-ink);
+  border-color: transparent;
+  box-shadow: var(--bulb-glow);
+}
+
+.pick__body { flex: 1 1 auto; min-width: 0; }
+.pick__body .input { margin-top: 8px; }

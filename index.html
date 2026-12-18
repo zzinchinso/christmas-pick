@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mysterious Christmas Party · 마음에 남은 사람</title>
+<meta name="description" content="Mysterious Christmas Party가 끝났어요. 오늘 마음에 남은 이성 세 명을 몰래 적어주세요. 서로 마음이 닿은 경우에만 연락드려요.">
+<meta name="theme-color" content="#100E24">
+<meta name="robots" content="noindex">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mysterious Christmas Party · 마음에 남은 사람">
+<meta property="og:description" content="오늘 마음에 남은 이성 세 명을 몰래 적어주세요. 서로 마음이 닿은 경우에만 연락드려요.">
+<meta property="og:locale" content="ko_KR">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/touch-icon.png">
+<link rel="preload" href="assets/font/julius-sans-one-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pick.css">
+</head>
+<body>
+
+<!-- ───────────────────────────────────────────────────────────
+     응답이 저장되는 곳. 배포한 Apps Script 웹 앱 주소(.../exec)를 넣으면
+     바로 동작합니다.
+     ─────────────────────────────────────────────────────────── -->
+<script>
+  window.PARTY = {
+    endpoint: "__APPS_SCRIPT_URL__",
+    instagram: "zzinchinso.official"
+  };
+</script>
+
+<a class="skip" href="#apply">적는 곳으로 건너뛰기</a>
+
+<canvas class="snow" id="snow" aria-hidden="true"
+        style="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
+
+<main>
+
+  <!-- ══════════ 머리 ══════════ -->
+  <header class="invite" id="top">
+    <span class="invite__tree" aria-hidden="true">
+      <svg viewBox="0 0 24 32" fill="none" stroke="currentColor" stroke-width="1.2"
+           stroke-linejoin="round" stroke-linecap="round" focusable="false">
+        <path d="M12 1v4M10 3h4M12 6.5 7 14h10z"/>
+        <path d="M12 11 4.5 23h15z"/>
+        <path d="M10.3 23h3.4v6h-3.4z"/>
+      </svg>
+    </span>
+
+    <p class="invite__kicker">오늘 함께해 주셔서 고마워요</p>
+    <h1 class="invite__title">
+      <img src="assets/img/title.png" width="799" height="190" decoding="async"
+           alt="Mysterious Christmas Party">
+    </h1>
+
+    <picture>
+      <source srcset="assets/img/postcard.webp" type="image/webp">
+      <img class="invite__art" src="assets/img/postcard.png" width="720" height="424" decoding="async"
+           alt="반으로 찢어진 크리스마스 엽서 두 조각. 한쪽에는 불 밝힌 광장이, 다른 쪽에는 크리스마스 트리가 담겨 있습니다">
+    </picture>
+
+    <p class="invite__lead">오늘 마음에 남은 사람은<br>누구였나요?</p>
+  </header>
+
+  <!-- ══════════ 안내 ══════════ -->
+  <section class="note" aria-labelledby="note-h">
+    <h2 class="note__h" id="note-h">마음에 드는 이성 세 명을<br>몰래 적어주세요</h2>
+    <p>적어주신 이름은 운영진만 확인해요.<br>상대방에게는 절대 먼저 알려지지 않아요.</p>
+    <p><span class="hl">서로가 서로를 적은 경우에만</span><br>두 분께 각각 연락을 드릴게요.</p>
+  </section>
+
+  <!-- ══════════ 적는 곳 ══════════ -->
+  <section class="apply" id="apply" aria-labelledby="apply-h">
+    <h2 class="apply__h" id="apply-h">My Pick</h2>
+    <p class="apply__sub">1분이면 충분해요. <span class="req-mark">*</span> 표시는 꼭 필요한 항목입니다.</p>
+
+    <form id="form" novalidate>
+
+      <!-- ── 01 ── -->
+      <div class="chapter">
+        <div class="frame chapter__head">
+          <div class="frame__in">
+            <span class="chapter__no">01</span>
+            <span class="chapter__name">나는</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="name">성함 <span class="req-mark">*</span></label>
+          <p class="hint">파티에서 쓴 이름 그대로 적어주세요.</p>
+          <input class="input" id="name" name="name" type="text" autocomplete="name"
+                 placeholder="홍길동" maxlength="20" required>
+          <p class="err" data-err-for="name"></p>
+        </div>
+
+        <fieldset class="field">
+          <legend class="label">성별 <span class="req-mark">*</span></legend>
+          <div class="choices choices--two">
+            <label class="choice">
+              <input type="radio" name="gender" value="남자" required>
+              <span class="choice__box">남자</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="gender" value="여자" required>
+              <span class="choice__box">여자</span>
+            </label>
+          </div>
+          <p class="err" data-err-for="gender"></p>
+        </fieldset>
+
+        <div class="field">
+          <label class="label" for="phone">핸드폰 번호 <span class="req-mark">*</span></label>
+          <p class="hint">마음이 닿으면 이 번호로 연락드려요.</p>
+          <input class="input" id="phone" name="phone" type="tel" inputmode="numeric"
+                 autocomplete="tel" placeholder="010-1234-5678" maxlength="13" required>
+          <p class="err" data-err-for="phone"></p>
+        </div>
+      </div>
+
+      <!-- ── 02 ── -->
+      <div class="chapter">
+        <div class="frame chapter__head">
+          <div class="frame__in">
+            <span class="chapter__no">02</span>
+            <span class="chapter__name">마음에 남은 사람</span>
+          </div>
+        </div>
+
+        <p class="hint picks__hint">마음이 가는 순서대로 적어주세요. 이름이 헷갈리면 기억나는 특징을 함께 적어주셔도 좋아요.</p>
+
+        <ol class="picks">
+          <li class="pick">
+            <span class="pick__no" aria-hidden="true">1</span>
+            <div class="pick__body">
+              <label class="label" for="pick1">첫 번째 <span class="req-mark">*</span></label>
+              <input class="input" id="pick1" name="pick1" type="text"
+                     placeholder="이름" maxlength="40" autocomplete="off" required>
+              <p class="err" data-err-for="pick1"></p>
+            </div>
+          </li>
+          <li class="pick">
+            <span class="pick__no" aria-hidden="true">2</span>
+            <div class="pick__body">
+              <label class="label" for="pick2">두 번째 <span class="req-mark">*</span></label>
+              <input class="input" id="pick2" name="pick2" type="text"
+                     placeholder="이름" maxlength="40" autocomplete="off" required>
+              <p class="err" data-err-for="pick2"></p>
+            </div>
+          </li>
+          <li class="pick">
+            <span class="pick__no" aria-hidden="true">3</span>
+            <div class="pick__body">
+              <label class="label" for="pick3">세 번째 <span class="req-mark">*</span></label>
+              <input class="input" id="pick3" name="pick3" type="text"
+                     placeholder="이름" maxlength="40" autocomplete="off" required>
+              <p class="err" data-err-for="pick3"></p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="field">
+          <label class="label" for="memo">운영진에게 한마디 <span class="opt-mark">선택</span></label>
+          <p class="hint">파티 후기나 다음 파티에 바라는 점을 편하게 남겨주세요.</p>
+          <textarea class="input input--area" id="memo" name="memo" rows="4"
+                    placeholder="오늘 히든 미션 정말 재밌었어요" maxlength="1000"></textarea>
+        </div>
+      </div>
+
+      <p class="privacy">
+        적어주신 내용은 운영진만 확인하며, 매칭 연락 목적으로만 사용됩니다.
+        상대방이 당신을 적지 않았다면 당신이 누구를 적었는지 아무에게도 알려지지 않아요.
+      </p>
+
+      <p class="formerr" id="formerr" hidden role="alert"></p>
+
+      <button class="send" type="submit" id="send">
+        <span class="send__face">
+          <span class="send__label">몰래 보내기</span>
+        </span>
+      </button>
+
+      <p class="afterword">한 번 보내면 수정이 어려워요. 바꾸고 싶다면 인스타그램 DM으로 알려주세요.</p>
+    </form>
+  </section>
+
+  <!-- ══════════ 보낸 뒤 ══════════ -->
+  <section class="done" id="done" hidden aria-live="polite">
+    <span class="done__art" aria-hidden="true">
+      <svg viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.6"
+           stroke-linejoin="round" stroke-linecap="round" focusable="false">
+        <rect x="8" y="17" width="76" height="45"/>
+        <path d="M8 17 46 45 84 17"/>
+        <path d="M46 52c-6-4.2-9-7.4-9-10.6 0-2.4 1.9-4.2 4.2-4.2 2 0 3.6 1.2 4.8 3 1.2-1.8 2.8-3 4.8-3 2.3 0 4.2 1.8 4.2 4.2 0 3.2-3 6.4-9 10.6z"/>
+        <circle cx="103" cy="32" r="6"/>
+        <path d="M103 38v24M103 52h7M103 58h5"/>
+      </svg>
+    </span>
+    <h2 class="done__h">마음이 잘 전해졌어요</h2>
+    <p class="done__body">
+      서로의 이름이 겹치면<br>
+      <strong id="doneTail">적어주신 번호로</strong> 조용히 연락드릴게요.
+    </p>
+    <div class="frame done__card">
+      <div class="frame__in">
+        <p class="done__when">Merry Christmas</p>
+        <p class="done__count">오늘 와주셔서 정말 고마웠어요</p>
+      </div>
+    </div>
+    <a class="done__ig" href="https://instagram.com/zzinchinso.official" target="_blank" rel="noopener">
+      다음 파티 소식 보러 가기 @zzinchinso.official
+    </a>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span class="foot__tree" aria-hidden="true">
+    <svg viewBox="0 0 24 32" focusable="false">
+      <path d="M12 2.5 7 10h10z"/><path d="M12 7 4.5 19h15z"/><path d="M10.3 19h3.4v6h-3.4z"/>
+    </svg>
+  </span>
+  <p>
+    Mysterious Christmas Party · 문의는 인스타그램
+    <a href="https://instagram.com/zzinchinso.official" target="_blank" rel="noopener">@zzinchinso.official</a> DM으로
+  </p>
+</footer>
+
+<script src="assets/js/pick.js"></script>
+<script src="assets/js/snow.js"></script>
+</body>
+</html>

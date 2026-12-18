@@ -34,3 +34,6 @@
 
 .pick__body { flex: 1 1 auto; min-width: 0; }
 .pick__body .input { margin-top: 8px; }
+
+/* '누구였나요?' 아래 짧은 선은 쓰지 않습니다 */
+.invite__lead::after { content: none; }

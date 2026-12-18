@@ -3,6 +3,10 @@
 파티가 끝난 뒤 참가자가 마음에 드는 이성 세 명을 적어 보내는 페이지입니다.
 신청 페이지와 같은 엽서 디자인을 씁니다.
 
+- 페이지: https://zzinchinso.github.io/christmas-pick/
+- 응답 시트: https://docs.google.com/spreadsheets/d/1IgdaKfjdDt742fK5MW2DRxBtLXelPh-5D-dknyOKhs4/edit
+- Apps Script: 「크리스마스 파티 호감 투표 받는 곳」 (zzinchinso.official 계정)
+
 ## 응답이 가는 길
 
 ```
